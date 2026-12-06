@@ -6,6 +6,7 @@ opcion = ""
 while opcion != "6":
 
     print("\n===== SISTEMA DE COTIZACIONES =====")
+    print("Sistema desarrollado para el seguimiento comercial")
     print("1. Registrar cotizacion")
     print("2. Mostrar cotizaciones")
     print("3. Buscar cotizacion")
