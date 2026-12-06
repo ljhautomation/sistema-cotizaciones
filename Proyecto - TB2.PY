@@ -16,13 +16,27 @@ while opcion != "6":
 
     opcion = input("Seleccione una opcion: ")
 
+    # 1. REGISTRAR COTIZACION
     if opcion == "1":
 
         print("\n--- REGISTRAR COTIZACION ---")
 
         numero = input("Numero de cotizacion: ")
         cliente = input("Nombre del cliente: ")
-        monto = float(input("Monto de la cotizacion: "))
+
+        # VALIDACION DEL MONTO
+        while True:
+
+            try:
+                monto = float(input("Monto de la cotizacion: "))
+
+                if monto > 0:
+                    break
+                else:
+                    print("Error: el monto debe ser mayor que cero.")
+
+            except ValueError:
+                print("Error: debe ingresar solamente numeros.")
 
         estado = "Pendiente"
 
@@ -37,6 +51,7 @@ while opcion != "6":
 
         print("Cotizacion registrada correctamente.")
 
+    # 2. MOSTRAR COTIZACIONES
     elif opcion == "2":
 
         print("\n--- LISTA DE COTIZACIONES ---")
@@ -45,13 +60,16 @@ while opcion != "6":
             print("No hay cotizaciones registradas.")
 
         else:
+
             for cotizacion in cotizaciones:
+
                 print("--------------------------")
                 print("Numero:", cotizacion["numero"])
                 print("Cliente:", cotizacion["cliente"])
                 print("Monto: S/", cotizacion["monto"])
                 print("Estado:", cotizacion["estado"])
 
+    # 3. BUSCAR COTIZACION
     elif opcion == "3":
 
         print("\n--- BUSCAR COTIZACION ---")
@@ -71,10 +89,12 @@ while opcion != "6":
                 print("Estado:", cotizacion["estado"])
 
                 encontrado = True
+                break
 
         if encontrado == False:
             print("No se encontro la cotizacion.")
 
+    # 4. ACTUALIZAR ESTADO
     elif opcion == "4":
 
         print("\n--- ACTUALIZAR ESTADO ---")
@@ -118,6 +138,7 @@ while opcion != "6":
         if encontrado == False:
             print("No se encontro la cotizacion.")
 
+    # 5. MOSTRAR ESTADISTICAS
     elif opcion == "5":
 
         print("\n--- ESTADISTICAS DE COTIZACIONES ---")
@@ -150,6 +171,7 @@ while opcion != "6":
         print("Monto total: S/", round(monto_total, 2))
         print("--------------------------")
 
+    # 6. SALIR
     elif opcion == "6":
 
         print("Gracias por utilizar el sistema.")
