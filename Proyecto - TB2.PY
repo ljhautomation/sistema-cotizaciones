@@ -27,7 +27,7 @@ def registrar_cotizacion():
     # Validar que el monto sea un numero mayor que cero
     while True:
         try:
-            monto = float(input("Monto de la cotizacion: "))
+            monto = float(input("Monto de la cotizacion (S/.): "))
 
             if monto > 0:
                 break
@@ -61,7 +61,7 @@ def mostrar_cotizaciones():
             print("--------------------------")
             print("Numero:", cotizacion["numero"])
             print("Cliente:", cotizacion["cliente"])
-            print("Monto: S/", cotizacion["monto"])
+            print(f"Monto: S/. {cotizacion['monto']:.2f}")
             print("Estado:", cotizacion["estado"])
 
 
@@ -77,7 +77,7 @@ def buscar_cotizacion():
             print("\nCotizacion encontrada:")
             print("Numero:", cotizacion["numero"])
             print("Cliente:", cotizacion["cliente"])
-            print("Monto: S/", cotizacion["monto"])
+            print(f"Monto: S/. {cotizacion['monto']:.2f}")
             print("Estado:", cotizacion["estado"])
 
             encontrado = True
@@ -149,7 +149,7 @@ def mostrar_estadisticas():
     print("Cotizaciones pendientes:", pendientes)
     print("Cotizaciones aprobadas:", aprobadas)
     print("Cotizaciones rechazadas:", rechazadas)
-    print("Monto total: S/", round(monto_total, 2))
+    print(f"Monto total: S/. {monto_total:.2f}")
 
 
 # PROGRAMA PRINCIPAL
